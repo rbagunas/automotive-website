@@ -1,0 +1,8 @@
+(function(){var c=window.SITE||{};document.querySelectorAll("[data-brand]").forEach(function(n){n.textContent=c.name||n.textContent});
+if(c.name)document.title=document.title.replace("Your Company",c.name);
+var f=document.querySelector("form");f.addEventListener("submit",function(ev){ev.preventDefault();var s=f.querySelector(".status");
+if(!c.email||/example\.com$/.test(c.email)){s.textContent="Contact email not set. Add yours in config.js to turn this form on.";return}
+var v=function(n){return f.elements[n].value};location.href="mailto:"+c.email+"?subject="+encodeURIComponent("Enquiry from "+v("name"))+"&body="+encodeURIComponent(v("message")+"\n\n"+v("name")+"\n"+v("email"));
+s.textContent="Your email app should now be open with the message ready to send."})})();
+(function(){var t=[].slice.call(document.querySelectorAll("[role=tab]")),n=[].slice.call(document.querySelectorAll(".nm")),p=[].slice.call(document.querySelectorAll("[role=tabpanel]"));function go(i){t.forEach(function(x,j){x.setAttribute("aria-selected",j==i);x.tabIndex=j==i?0:-1});n.forEach(function(x,j){x.setAttribute("aria-pressed",j==i)});p.forEach(function(x,j){x.hidden=j!=i})}
+t.forEach(function(x,i){x.onclick=function(){go(i)};x.onkeydown=function(k){var d=k.key=="ArrowRight"?1:k.key=="ArrowLeft"?-1:0;if(d){var j=(i+d+t.length)%t.length;go(j);t[j].focus()}}});n.forEach(function(x,i){x.onclick=function(){go(i)}});go(0)})();
